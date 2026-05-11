@@ -1,0 +1,54 @@
+/* =========================================================
+   ABP v1.5 additions — department tag in list view
+   Tambahkan ke abp_v2.css atau file CSS utama
+   ========================================================= */
+
+/* Department tag di project row */
+.ablv-dept-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Project badge di kanban card (multi-project board) */
+.abp-card-proj {
+    font-size: 10px;
+    color: #94a3b8;
+    display: block;
+    margin: 2px 0 4px;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Project strip di top of board (multi-project) */
+.abp-proj-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 4px 12px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    margin-bottom: 10px;
+}
+
+.abp-proj-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+.abp-proj-badge:hover {
+    background: #dbeafe;
+}

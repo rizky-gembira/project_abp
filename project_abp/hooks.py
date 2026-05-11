@@ -5,6 +5,57 @@ app_description = "Project ABP Gembira"
 app_email = "itechgembira@gmail.com"
 app_license = "MIT"
 
+
+# App version
+__version__ = '0.0.1'
+
+# Includes in <head>
+app_include_css = [
+    "/assets/project_abp/css/project_abp.css",
+    "/assets/project_abp/css/abp_v2.css",
+    "/assets/project_abp/css/abp_filter_bar.css",
+    "/assets/project_abp/css/abp_filter_additions.css",
+]
+app_include_js = [
+    "/assets/project_abp/js/project_abp.js",
+    "/assets/project_abp/js/abp_time_log.js",
+    "/assets/project_abp/js/abp_filter_bar.js", 
+]
+
+# Fixtures (to export with bench export-fixtures)
+fixtures = [
+    {
+        "doctype": "Custom Field",
+        "filters": [["module", "=", "Project ABP"]]
+    }
+]
+
+# DocType permissions
+# doc_events = {}
+
+# Scheduled tasks
+# scheduler_events = {}
+
+# On app install
+# before_install = "project_abp.install.before_install"
+after_install = "project_abp.install.after_install"
+
+# Home Pages
+# home_page = "login"
+
+# Website user home page
+# website_user_home_page = "login"
+
+# Permission evaluation
+# permission_query_conditions = {}
+
+# Document Events
+doc_events = {
+    "ABP Task": {
+        "on_update": "project_abp.project_abp.doctype.abp_task.abp_task.on_update",
+    }
+}
+
 # Includes in <head>
 # ------------------
 

@@ -1,0 +1,262 @@
+/* ============================================================
+   PROJECT ABP — Gantt Chart & Time Log Styles  v1.2
+   Frozen header row + frozen task-name column
+   ============================================================ */
+
+/* ── Gantt outer wrapper ────────────────────────────────────── */
+.abp-gantt-wrapper {
+    padding: 16px 0;
+}
+
+/* Outer container: relative so the frozen col can be absolute */
+.abp-gantt-outer {
+    position: relative;
+    display: flex;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    overflow: hidden;   /* clip frozen col shadows neatly */
+    background: #fff;
+    max-height: calc(100vh - 220px);  /* leave room for toolbar + legend */
+}
+
+/* ── Frozen left column ─────────────────────────────────────── */
+.abp-gantt-frozen-col {
+    position: sticky;   /* sticky within .abp-gantt-outer */
+    left: 0;
+    top: 0;
+    z-index: 20;
+    flex-shrink: 0;
+    background: #fff;
+    box-shadow: 3px 0 10px rgba(214, 211, 211, 0.986);
+    /* Height grows to match scroll content via flex */
+    align-self: flex-start;
+    /* Vertical scroll must mirror the scroll container */
+    overflow: hidden;
+}
+
+/* Header cell of the frozen column */
+.abp-fcol-header-cell {
+    height: 60px;        /* must match _HEADER_H in JS */
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1d1d1d;
+    background: #ffffff;
+    border-bottom: 2px solid #BFDBFE;
+    border-right: 2px solid #BFDBFE;
+    box-sizing: border-box;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* Data row cell of the frozen column */
+.abp-fcol-row-cell {
+    height: 42px;        /* must match _ROW_H in JS (BAR_H + PADDING = 28+14) */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 8px;
+    font-size: 12px;
+    color: #111827;
+    border-bottom: 1px solid #ebeff2;
+    border-right: 2px solid #BFDBFE;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.1s;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.abp-fcol-row-cell:hover {
+    background: #EFF6FF !important;
+}
+
+/* Priority dot in frozen col */
+.abp-fcol-priority-dot {
+    width: 4px;
+    min-width: 4px;
+    height: 22px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Type icon */
+.abp-fcol-icon {
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* Label text — truncate overflow */
+.abp-fcol-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Scroll container ───────────────────────────────────────── */
+.abp-gantt-scroll {
+    flex: 1;
+    overflow: auto;     /* both axes */
+    min-width: 0;
+    /* Sync vertical scroll with frozen col via JS */
+}
+
+/* Custom scrollbar */
+.abp-gantt-scroll::-webkit-scrollbar        { width: 6px; height: 6px; }
+.abp-gantt-scroll::-webkit-scrollbar-track  { background: transparent; }
+.abp-gantt-scroll::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 3px; }
+.abp-gantt-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Frozen header row (inside scroll, sticky top) ──────────── */
+.abp-gantt-frozen-header-wrap {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;   /* clicks pass through to the real SVG */
+    line-height: 0;         /* prevent extra whitespace below svg */
+}
+
+.abp-gantt-frozen-header-wrap svg {
+    display: block;
+}
+
+/* ── The actual Gantt SVG container ─────────────────────────── */
+#abp-gantt-container {
+    /* Negative top margin to overlap the frozen header exactly */
+    margin-top: -60px;   /* equals _HEADER_H */
+    line-height: 0;
+}
+
+/* Make the real SVG header invisible — we show the cloned one */
+#abp-gantt-svg .grid .grid-header {
+    fill: transparent !important;
+    stroke: none !important;
+}
+
+#abp-gantt-svg .date text,
+#abp-gantt-svg .date .upper-text,
+#abp-gantt-svg .date .lower-text {
+    visibility: hidden;  /* hide originals; cloned ones in overlay are visible */
+}
+
+/* ── Gantt Legend ────────────────────────────────────────────── */
+.abp-gantt-legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 4px 14px;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+    margin-bottom: 10px;
+}
+
+.abp-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.abp-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.abp-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ── Progress summary ───────────────────────────────────────── */
+.abp-gantt-progress-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.abp-gantt-progress-bar-wrap {
+    width: 120px;
+    height: 8px;
+    background: var(--border-color, #e0e0e0);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.abp-gantt-progress-fill {
+    height: 100%;
+    background: var(--primary-color, #1A56DB);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.abp-gantt-pct {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ── Gantt bar colours by priority ──────────────────────────── */
+.abp-bar-critical .bar          { fill: #dc3545 !important; }
+.abp-bar-urgent   .bar          { fill: #fd7e14 !important; }
+.abp-bar-high     .bar          { fill: #ffc107 !important; }
+.abp-bar-medium   .bar          { fill: #17a2b8 !important; }
+.abp-bar-low      .bar          { fill: #6c757d !important; }
+.abp-bar-lowest   .bar          { fill: #adb5bd !important; }
+
+.abp-bar-critical .bar-progress { fill: #a71d2a !important; }
+.abp-bar-urgent   .bar-progress { fill: #c05f0a !important; }
+.abp-bar-high     .bar-progress { fill: #c49a00 !important; }
+.abp-bar-medium   .bar-progress { fill: #0f7a8c !important; }
+.abp-bar-low      .bar-progress { fill: #4d5760 !important; }
+.abp-bar-lowest   .bar-progress { fill: #7e868e !important; }
+
+/* ── Gantt popup ─────────────────────────────────────────────── */
+.abp-gantt-popup {
+    padding: 4px;
+    min-width: 200px;
+    font-size: 13px;
+}
+
+.abp-gantt-popup h6 {
+    font-weight: 600;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+/* ── Time Log — Task form timer badge ───────────────────────── */
+.abp-timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ffb74d;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    margin-left: 8px;
+    animation: abp-pulse 1.5s infinite;
+}
+
+@keyframes abp-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+}
+
+/* ── Time Log dialog table ───────────────────────────────────── */
+.abp-timelog-table { font-size: 12px; }
+.abp-timelog-table td,
+.abp-timelog-table th { vertical-align: middle; padding: 6px 8px; }

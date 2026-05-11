@@ -1,0 +1,359 @@
+/* ====================================================================
+   PROJECT ABP — List View CSS  +  Gantt Header Fix  (v1.3)
+   ==================================================================== */
+
+/* ── List View Wrapper ─────────────────────────────────────────────── */
+.abp-list-wrapper {
+    padding: 8px 0 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Summary Bar ───────────────────────────────────────────────────── */
+.abp-lv-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 4px 14px;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-muted, #6b7280);
+}
+
+.abp-lv-dot { color: #d1d5db; }
+
+.abp-lv-mini-bar {
+    width: 80px; height: 7px;
+    background: var(--border-color, #e0e0e0);
+    border-radius: 4px; overflow: hidden;
+}
+.abp-lv-mini-fill { height: 100%; background: var(--primary-color, #1A56DB); border-radius: 4px; }
+.abp-lv-pct { font-weight: 600; color: var(--text-color); }
+
+/* ── Table Wrapper ─────────────────────────────────────────────────── */
+.abp-list-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 10px;
+}
+
+/* ── Table ─────────────────────────────────────────────────────────── */
+.abp-lv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* ── Header Row ────────────────────────────────────────────────────── */
+.abp-lv-head { position: sticky; top: 0; z-index: 5; }
+.abp-lv-th {
+    background: #F8FAFC;
+    color: #374151;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 11px 12px;
+    border-bottom: 2px solid var(--border-color, #e0e0e0);
+    white-space: nowrap;
+}
+.abp-lv-th:first-child { border-radius: 10px 0 0 0; }
+.abp-lv-th:last-child  { border-radius: 0 10px 0 0; }
+
+/* Column widths */
+.abp-lv-col-title    { min-width: 260px; width: 30%; }
+.abp-lv-col-type     { width: 90px; }
+.abp-lv-col-status   { width: 120px; }
+.abp-lv-col-priority { width: 110px; }
+.abp-lv-col-assignee { width: 140px; }
+.abp-lv-col-sprint   { width: 120px; }
+.abp-lv-col-due      { width: 100px; }
+.abp-lv-col-progress { width: 130px; }
+.abp-lv-col-pts      { width: 50px; text-align: center; }
+
+/* ── Project Group Row ─────────────────────────────────────────────── */
+.abp-lv-project-row td {
+    background: #EFF6FF;
+    border-top: 2px solid #BFDBFE;
+    border-bottom: 1px solid #DBEAFE;
+    padding: 0;
+}
+
+.abp-lv-project-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+}
+
+.abp-lv-collapse-btn {
+    background: none; border: none; cursor: pointer;
+    color: #6b7280; width: 20px; height: 20px;
+    border-radius: 4px; display: flex; align-items: center;
+    justify-content: center; font-size: 11px;
+    transition: background 0.1s;
+    flex-shrink: 0;
+}
+.abp-lv-collapse-btn:hover { background: #DBEAFE; }
+
+.abp-lv-project-icon { font-size: 15px; }
+
+.abp-lv-project-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e3a8a;
+    text-decoration: none;
+}
+.abp-lv-project-name:hover { text-decoration: underline; }
+
+.abp-lv-proj-status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.abp-lv-task-count {
+    font-size: 11px;
+    color: #6b7280;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.abp-lv-proj-prog {
+    width: 80px; height: 6px;
+    background: #DBEAFE;
+    border-radius: 3px; overflow: hidden;
+}
+.abp-lv-proj-prog-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+.abp-lv-proj-pct { font-size: 11px; color: #6b7280; white-space: nowrap; }
+
+.abp-lv-add-task {
+    margin-left: auto !important;
+    font-size: 11px !important;
+    padding: 2px 10px !important;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+}
+.abp-lv-project-row:hover .abp-lv-add-task { opacity: 1; }
+
+/* ── Task Row ──────────────────────────────────────────────────────── */
+.abp-lv-task-row {
+    background: #fff;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.abp-lv-task-row:hover { background: #F0F7FF !important; }
+.abp-lv-row-alt { background: #FAFAFA; }
+
+.abp-lv-td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Title cell */
+.abp-lv-title-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.abp-lv-task-icon  { font-size: 13px; flex-shrink: 0; }
+.abp-lv-task-link  {
+    color: #111827; text-decoration: none; font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 240px;
+}
+.abp-lv-task-link:hover { color: #1A56DB; text-decoration: underline; }
+.abp-lv-task-id {
+    font-size: 10px; color: #9ca3af;
+    font-family: monospace; white-space: nowrap;
+}
+
+/* Type chip */
+.abp-lv-type-chip {
+    font-size: 11px; padding: 2px 7px;
+    background: #f1f5f9; color: #475569;
+    border-radius: 4px; white-space: nowrap;
+}
+
+/* Status pill */
+.abp-lv-status-pill {
+    font-size: 11px; padding: 3px 9px;
+    border-radius: 20px; font-weight: 600;
+    border: 1px solid; white-space: nowrap;
+    cursor: pointer; transition: opacity 0.15s;
+}
+.abp-lv-status-pill:hover { opacity: 0.8; }
+
+/* Priority badge */
+.abp-lv-priority-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+}
+.abp-lv-priority-badge:hover { text-decoration: underline; }
+.abp-lv-priority-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+}
+
+/* Assignee */
+.abp-lv-assignee-cell { display: flex; align-items: center; gap: 6px; }
+.abp-lv-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--primary-color, #1A56DB);
+    color: #fff; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.abp-lv-assignee-name { font-size: 12px; color: #374151; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+
+/* Sprint chip */
+.abp-lv-sprint-chip {
+    font-size: 11px; padding: 2px 7px;
+    background: #ede9fe; color: #6d28d9;
+    border-radius: 4px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 100px;
+    display: inline-block;
+}
+
+/* Due date */
+.abp-lv-due     { font-size: 12px; color: #374151; white-space: nowrap; }
+.abp-lv-overdue { font-size: 12px; color: #dc3545; font-weight: 600; white-space: nowrap; }
+.abp-lv-no-val  { font-size: 12px; color: #d1d5db; }
+
+/* Progress */
+.abp-lv-prog-wrap { display: flex; align-items: center; gap: 7px; }
+.abp-lv-prog-bar  { flex: 1; height: 7px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+.abp-lv-prog-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.abp-lv-prog-pct  { font-size: 11px; color: #6b7280; white-space: nowrap; min-width: 28px; text-align: right; }
+
+/* Points */
+.abp-lv-pts {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #f1f5f9; color: #475569;
+    border-radius: 4px; font-size: 11px; font-weight: 700;
+    padding: 2px 6px; white-space: nowrap;
+}
+
+/* Empty row */
+.abp-lv-empty-row td { padding: 12px 48px; color: #9ca3af; font-size: 12px; font-style: italic; }
+
+/* ── Inline Popover ────────────────────────────────────────────────── */
+.abp-lv-inline-pop {
+    position: fixed;
+    background: #fff;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    min-width: 150px;
+    overflow: hidden;
+    z-index: 9999;
+}
+.abp-lv-pop-opt {
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #111827;
+    transition: background 0.1s;
+}
+.abp-lv-pop-opt:hover { background: #EFF6FF; color: #1A56DB; }
+
+/* ── Gantt Wrapper ─────────────────────────────────────────────────── */
+.abp-gantt-wrapper { padding: 16px 0; }
+.abp-gantt-outer {
+    position: relative; display: flex;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px; overflow: hidden;
+    background: #fff;
+    max-height: calc(100vh - 220px);
+}
+
+/* ── Frozen left column ────────────────────────────────────────────── */
+.abp-gantt-frozen-col {
+    position: sticky; left: 0; top: 0; z-index: 20;
+    flex-shrink: 0; background: #fff;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.08);
+    align-self: flex-start; overflow: hidden;
+}
+.abp-fcol-header-cell {
+    height: 60px; display: flex; align-items: center;
+    padding: 0 12px; font-size: 11px; font-weight: 700;
+    color: #374151; background: #F8FAFC;
+    border-bottom: 2px solid #BFDBFE;
+    border-right: 2px solid #BFDBFE;
+    box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.abp-fcol-row-cell {
+    height: 42px; display: flex; align-items: center;
+    gap: 6px; padding: 0 10px 0 8px;
+    font-size: 12px; color: #111827;
+    border-bottom: 1px solid #f1f5f9;
+    border-right: 2px solid #BFDBFE;
+    cursor: pointer; box-sizing: border-box;
+    white-space: nowrap; overflow: hidden;
+    transition: background 0.1s;
+}
+.abp-fcol-row-cell:hover { background: #EFF6FF !important; }
+.abp-fcol-priority-dot { width: 4px; min-width: 4px; height: 22px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.abp-fcol-icon  { font-size: 12px; flex-shrink: 0; }
+.abp-fcol-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+
+/* ── Gantt scroll area ─────────────────────────────────────────────── */
+.abp-gantt-scroll {
+    flex: 1; overflow: auto; min-width: 0;
+}
+.abp-gantt-scroll::-webkit-scrollbar       { width: 6px; height: 6px; }
+.abp-gantt-scroll::-webkit-scrollbar-track { background: transparent; }
+.abp-gantt-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* ── Frozen header (sticky inside scroll) ──────────────────────────── */
+.abp-gantt-frozen-hdr {
+    position: sticky; top: 0; z-index: 10;
+    pointer-events: none; line-height: 0;
+}
+.abp-gantt-frozen-hdr svg { display: block; }
+
+/* Pull SVG up to overlap header */
+#abp-gantt-container { margin-top: -60px; line-height: 0; }
+
+/* Hide original SVG header text (cloned ones in overlay are shown) */
+#abp-gantt-svg .grid .grid-header { fill: transparent !important; stroke: none !important; }
+#abp-gantt-svg .date text          { visibility: hidden !important; }
+
+/* ── Gantt bar colours ─────────────────────────────────────────────── */
+.abp-bar-critical .bar          { fill: #dc3545 !important; }
+.abp-bar-urgent   .bar          { fill: #fd7e14 !important; }
+.abp-bar-high     .bar          { fill: #ffc107 !important; }
+.abp-bar-medium   .bar          { fill: #17a2b8 !important; }
+.abp-bar-low      .bar          { fill: #6c757d !important; }
+.abp-bar-lowest   .bar          { fill: #adb5bd !important; }
+
+.abp-bar-critical .bar-progress { fill: #a71d2a !important; }
+.abp-bar-urgent   .bar-progress { fill: #c05f0a !important; }
+.abp-bar-high     .bar-progress { fill: #c49a00 !important; }
+.abp-bar-medium   .bar-progress { fill: #0f7a8c !important; }
+.abp-bar-low      .bar-progress { fill: #4d5760 !important; }
+.abp-bar-lowest   .bar-progress { fill: #7e868e !important; }
+
+/* ── Gantt popup ───────────────────────────────────────────────────── */
+.abp-gantt-popup { padding: 4px; min-width: 200px; font-size: 13px; }
+.abp-gantt-popup h6 { font-weight: 600; margin-bottom: 8px; word-break: break-word; }
+
+/* ── Gantt Legend ──────────────────────────────────────────────────── */
+.abp-gantt-legend-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding: 10px 4px 14px;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+    margin-bottom: 10px;
+}
+.abp-legend-items { display: flex; flex-wrap: wrap; gap: 12px; }
+.abp-legend-item  { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.abp-legend-dot   { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.abp-gantt-progress-summary { display: flex; align-items: center; gap: 10px; }
+.abp-gantt-progress-bar-wrap { width: 120px; height: 8px; background: var(--border-color, #e0e0e0); border-radius: 4px; overflow: hidden; }
+.abp-gantt-progress-fill     { height: 100%; background: var(--primary-color, #1A56DB); border-radius: 4px; transition: width .4s ease; }
+.abp-gantt-pct { font-size: 12px; color: var(--text-muted); white-space: nowrap; }

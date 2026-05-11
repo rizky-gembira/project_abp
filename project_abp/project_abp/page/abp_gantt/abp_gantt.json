@@ -1,0 +1,18 @@
+{
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "Page",
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Project ABP",
+ "name": "abp-gantt",
+ "owner": "Administrator",
+ "page_name": "abp-gantt",
+ "restrict_to_domain": "",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Project Manager"},
+  {"role": "Employee"}
+ ],
+ "standard": "Yes",
+ "title": "Project Gantt"
+}

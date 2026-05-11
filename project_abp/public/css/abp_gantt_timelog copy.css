@@ -1,0 +1,125 @@
+/* ============================================================
+   PROJECT ABP — Gantt Chart & Time Log Additional Styles
+   Tambahkan ke: project_abp/public/css/project_abp.css
+   ============================================================ */
+
+/* ── Gantt Legend ────────────────────────────────────────── */
+.abp-gantt-legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 4px 14px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+.abp-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.abp-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.abp-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ── Gantt Progress Summary ──────────────────────────────── */
+.abp-gantt-progress-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.abp-gantt-progress-bar-wrap {
+    width: 120px;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.abp-gantt-progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 4px;
+    transition: width .4s ease;
+}
+
+.abp-gantt-pct {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ── Gantt Popup ─────────────────────────────────────────── */
+.abp-gantt-popup {
+    padding: 4px;
+    min-width: 200px;
+    font-size: 13px;
+}
+
+.abp-gantt-popup h6 {
+    font-weight: 600;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+/* Override frappe-gantt bar colours by priority */
+.abp-bar-critical .bar          { fill: #dc3545 !important; }
+.abp-bar-urgent   .bar          { fill: #fd7e14 !important; }
+.abp-bar-high     .bar          { fill: #ffc107 !important; }
+.abp-bar-medium   .bar          { fill: #17a2b8 !important; }
+.abp-bar-low      .bar          { fill: #6c757d !important; }
+.abp-bar-lowest   .bar          { fill: #adb5bd !important; }
+
+.abp-bar-critical .bar-progress { fill: #a71d2a !important; }
+.abp-bar-urgent   .bar-progress { fill: #c05f0a !important; }
+.abp-bar-high     .bar-progress { fill: #c49a00 !important; }
+.abp-bar-medium   .bar-progress { fill: #0f7a8c !important; }
+.abp-bar-low      .bar-progress { fill: #4d5760 !important; }
+.abp-bar-lowest   .bar-progress { fill: #7e868e !important; }
+
+/* ── Time Log — Task form button area ───────────────────── */
+.abp-timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ffb74d;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    margin-left: 8px;
+    animation: abp-pulse 1.5s infinite;
+}
+
+@keyframes abp-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .6; }
+}
+
+/* ── Time Log dialog table ───────────────────────────────── */
+.abp-timelog-table {
+    font-size: 12px;
+}
+
+.abp-timelog-table td,
+.abp-timelog-table th {
+    vertical-align: middle;
+    padding: 6px 8px;
+}

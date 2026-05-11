@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "autoname": "ABP-TL-.YYYY.-.#####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "task",
+  "project",
+  "user",
+  "column_break_1",
+  "from_time",
+  "to_time",
+  "hours",
+  "section_break_note",
+  "note",
+  "section_break_bill",
+  "billable",
+  "billing_rate",
+  "billing_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Task",
+   "options": "ABP Task",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "task.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "ABP Project",
+   "read_only": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Datetime",
+   "label": "From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_time",
+   "fieldtype": "Datetime",
+   "label": "To"
+  },
+  {
+   "fieldname": "hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Hours",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_note",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note / Activity"
+  },
+  {
+   "fieldname": "section_break_bill",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "default": "0",
+   "fieldname": "billable",
+   "fieldtype": "Check",
+   "label": "Billable"
+  },
+  {
+   "depends_on": "eval:doc.billable",
+   "fieldname": "billing_rate",
+   "fieldtype": "Currency",
+   "label": "Billing Rate (per hour)"
+  },
+  {
+   "depends_on": "eval:doc.billable",
+   "fieldname": "billing_amount",
+   "fieldtype": "Currency",
+   "label": "Billing Amount",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Project ABP",
+ "name": "ABP Time Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1
+  },
+  {
+   "create": 1, "read": 1, "role": "Project Manager", "write": 1
+  },
+  {
+   "create": 1, "read": 1, "role": "Employee", "write": 1,
+   "if_owner": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "from_time",
+ "sort_order": "DESC",
+ "title_field": "task",
+ "track_changes": 1
+}

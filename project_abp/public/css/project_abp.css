@@ -1,0 +1,278 @@
+/* ============================================
+   PROJECT ABP — Global Stylesheet
+   ============================================ */
+
+/* ---------- Board Wrapper ---------- */
+.abp-board-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    padding: 0 4px;
+}
+
+.abp-board-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.abp-project-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--heading-color);
+}
+
+/* ---------- Badge ---------- */
+.abp-badge {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+.abp-badge-open          { background: #e3f2fd; color: #1565c0; }
+.abp-badge-in-progress   { background: #fff3e0; color: #e65100; }
+.abp-badge-on-hold       { background: #fce4ec; color: #880e4f; }
+.abp-badge-completed     { background: #e8f5e9; color: #2e7d32; }
+.abp-badge-cancelled     { background: #f5f5f5; color: #616161; }
+
+/* ---------- Kanban Board ---------- */
+.abp-kanban-board {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    flex: 1;
+    padding-bottom: 16px;
+    align-items: flex-start;
+}
+
+.abp-kanban-board::-webkit-scrollbar { height: 6px; }
+.abp-kanban-board::-webkit-scrollbar-track { background: transparent; }
+.abp-kanban-board::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+/* ---------- Column ---------- */
+.abp-column {
+    min-width: 272px;
+    max-width: 272px;
+    background: var(--subtle-bg);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.abp-column-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 12px 10px;
+    background: var(--card-bg);
+    border-radius: 10px 10px 0 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.abp-column-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-color);
+    flex: 1;
+}
+
+.abp-column-count {
+    font-size: 11px;
+    background: var(--border-color);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 1px 7px;
+}
+
+.abp-add-task-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 2px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1;
+}
+.abp-add-task-btn:hover { background: var(--border-color); color: var(--text-color); }
+
+/* ---------- Task List ---------- */
+.abp-task-list {
+    padding: 8px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.abp-task-list::-webkit-scrollbar { width: 4px; }
+.abp-task-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
+
+.abp-drag-over {
+    background: var(--blue-highlight-color, rgba(0, 123, 255, .06));
+    border-radius: 8px;
+}
+
+/* ---------- Task Card ---------- */
+.abp-task-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: grab;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .15s ease, transform .1s ease;
+    user-select: none;
+}
+
+.abp-task-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    transform: translateY(-1px);
+}
+
+.abp-task-card.abp-dragging {
+    opacity: .55;
+    cursor: grabbing;
+    transform: rotate(2deg) scale(1.02);
+}
+
+.abp-task-priority-bar {
+    height: 3px;
+    width: 100%;
+}
+
+.abp-task-body {
+    padding: 10px 12px;
+}
+
+.abp-task-meta-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.abp-task-type {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.abp-task-id {
+    font-size: 10px;
+    font-family: monospace;
+}
+
+.abp-task-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.abp-task-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.abp-task-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.abp-due-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.abp-overdue {
+    color: #dc3545 !important;
+    font-weight: 600;
+}
+
+.abp-points {
+    font-size: 10px;
+    background: var(--subtle-bg);
+    border: 1px solid var(--border-color);
+    padding: 1px 6px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.abp-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* ---------- Quick Add ---------- */
+.abp-quick-add {
+    padding: 6px;
+    background: var(--card-bg);
+    border: 1px dashed var(--primary-color);
+    border-radius: 8px;
+}
+
+.abp-quick-add .abp-quick-input {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.abp-quick-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---------- Empty State ---------- */
+.abp-empty-state {
+    color: var(--text-muted);
+}
+
+/* ---------- Loading ---------- */
+.abp-loading {
+    color: var(--text-muted);
+}
+
+/* ---------- Sprint Badge in Task ---------- */
+.abp-sprint-badge {
+    font-size: 10px;
+    background: #ede7f6;
+    color: #4527a0;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .abp-kanban-board {
+        flex-direction: column;
+        overflow-x: unset;
+        overflow-y: auto;
+    }
+    .abp-column {
+        min-width: unset;
+        max-width: unset;
+        width: 100%;
+    }
+}
